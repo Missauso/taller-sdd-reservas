@@ -51,6 +51,21 @@ public class ServicioReservas {
         return nueva;
     }
 
+    /** HU-02 · Cancelar una reserva. */
+    public void cancelar(int idReserva, String estudiante) {
+        Reserva reserva = buscar(idReserva);
+
+        if (reserva == null) {
+            throw new IllegalArgumentException("No existe una reserva con el número " + idReserva);
+        }
+
+        if (!reserva.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException("Solo el estudiante que creó la reserva puede cancelarla");
+        }
+
+        reservas.remove(reserva);
+    }
+
     /** Reservas registradas de un estudiante. */
     public List<Reserva> reservasDe(String estudiante) {
         List<Reserva> resultado = new ArrayList<>();
@@ -81,6 +96,4 @@ public class ServicioReservas {
         }
         return true;
     }
-
-    // HU-02 · Cancelar una reserva: el método se agrega aquí, siguiendo especificacion/HU-02-cancelar.
 }
