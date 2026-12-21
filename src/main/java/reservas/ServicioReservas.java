@@ -14,7 +14,8 @@ public class ServicioReservas {
     public static final int HORA_APERTURA = 7;
     public static final int HORA_CIERRE = 21;
     public static final int MAX_RESERVAS_POR_ESTUDIANTE = 2;
-    public static final int ANTICIPACION_MINIMA_HORAS = 1;
+
+    private static final int ANTICIPACION_MINIMA_HORAS = 1;
 
     private final List<Reserva> reservas = new ArrayList<>();
     private int siguienteId = 1;
@@ -83,27 +84,22 @@ public class ServicioReservas {
         return true;
     }
 
-    /** HU-02 · Cancelar una reserva existente (CA-06 a CA-09). */
+    /** HU-02 · Cancelar una reserva (CA-06 a CA-09). */
     public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
-        // CA-09: reserva inexistente
         Reserva reserva = buscar(idReserva);
         if (reserva == null) {
             throw new IllegalArgumentException("La reserva no existe");
         }
 
-        // CA-08: solo quien hizo la reserva puede cancelarla
         if (!reserva.getEstudiante().equals(estudiante)) {
             throw new IllegalStateException("Solo quien hizo la reserva puede cancelarla");
         }
 
-        // CA-07: cancelación tardía (menos de 1 hora de anticipación)
-        LocalDateTime limiteCancelacion = reserva.getInicio().minusHours(ANTICIPACION_MINIMA_HORAS);
-        if (ahora.isAfter(limiteCancelacion)) {
+        LocalDateTime limite = reserva.getInicio().minusHours(ANTICIPACION_MINIMA_HORAS);
+        if (ahora.isAfter(limite)) {
             throw new IllegalStateException("Solo se puede cancelar con al menos 1 hora de anticipación");
         }
 
-        // CA-06: cancelación a tiempo libera laboratorio y cupo
         reservas.remove(reserva);
     }
 }
-```[cite: 1, 2, 3, 4, 5]
