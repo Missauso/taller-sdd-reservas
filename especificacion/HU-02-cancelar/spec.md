@@ -10,4 +10,4 @@
 - **CA-09 · Reserva inexistente.** Dado que no existe una reserva con el identificador indicado, cuando un estudiante intenta cancelarla, entonces el sistema rechaza la operación con el mensaje «La reserva no existe».
 ## Fuera de alcance
 
-- [COMPLETAR: algo que esta historia NO incluye]
+- Cambiar el laboratorio, la fecha o la hora de una reserva existente
